@@ -717,9 +717,19 @@ bool ofxNDIsender::ReadYUVpixels(ofTexture &tex, unsigned int halfwidth, unsigne
 		shaderpath = ofToDataPath("rgba2yuv/ES2/rgba2yuv");
 #else
 		if (ofIsGLProgrammableRenderer())
-			shaderpath = ofToDataPath("rgba2yuv/GL3/rgba2yuv");
-		else
-			shaderpath = ofToDataPath("rgba2yuv/GL2/rgba2yuv");
+		{
+			const GLubyte* ver = glGetString(GL_SHADING_LANGUAGE_VERSION);
+			if(ofToString(ver)=="4.10")
+			{
+				shaderpath = ofToDataPath("rgba2yuv/GL41/rgba2yuv");
+			}
+			else
+			{
+				shaderpath = ofToDataPath("rgba2yuv/GL3/rgba2yuv");
+			}
+		}
+		else shaderpath = ofToDataPath("rgba2yuv/GL2/rgba2yuv");
+		
 #endif
 		if (!rgba2yuv.load(shaderpath))
 			return false;
