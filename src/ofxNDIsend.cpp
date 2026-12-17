@@ -622,7 +622,7 @@ void ofxNDIsend::SetFormat(NDIlib_FourCC_video_type_e format)
 	// ((uint32_t)(uint8_t)(ch0) | ((uint32_t)(uint8_t)(ch1) << 8) | ((uint32_t)(uint8_t)(ch2) << 16) | ((uint32_t)(uint8_t)(ch3) << 24))
 	// int fcode = format;
 	// char fourcc[5] = { fcode & 0xFF, (fcode >> 8) & 0xFF, (fcode >> 16) & 0xFF, (fcode >> 24) & 0xFF, 0 };
-	// printf("    ofxNDIsend::SetFormat FourCC = %d (%s)\n", video_frame.FourCC, fourcc); // Integer value and letters
+	// printf("ofxNDIsend::SetFormat (0x%X) FourCC = %d (%s)\n", m_Format, video_frame.FourCC, fourcc); // Integer value and letters
 }
 
 // Get output format

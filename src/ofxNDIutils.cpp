@@ -79,6 +79,7 @@
 	31.05.26 - Add bRetain argument to SpoutMessageBoxAlllowCancel
 	21.08.26 - Update ExtractWindowsIcon function to include width and height
 	02.12.26 - Update version to 2.004.000 for NDI 6.4.0.2
+	13.12.26 - Add IsBufferOpaque
 
 */
 #include "ofxNDIutils.h"
@@ -389,6 +390,17 @@ namespace ofxNDIutils {
 		free((void*)tb2);
 
 		return true;
+	}
+
+	// Used for testing transparency
+	bool IsBufferOpaque(const unsigned char* pixels, unsigned int width, unsigned int height)
+	{
+		// Check alpha values.
+		for (size_t i = 3; i < width*height*4; i += 4) {
+			if (pixels[i] != 255)
+				return false;
+		}
+	    return true;
 	}
 
 	// ofxNDI version number string

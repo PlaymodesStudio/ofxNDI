@@ -385,7 +385,7 @@ bool ofxNDIsender::SendImage(const unsigned char * pixels,
 	// NDI format must be set to RGBA to match the pixel data
 	if (!(GetFormat() == NDIlib_FourCC_video_type_RGBA
 	   || GetFormat() == NDIlib_FourCC_video_type_RGBX)) {
-			SetFormat(NDIlib_FourCC_video_type_RGBA);
+		SetFormat(NDIlib_FourCC_video_type_RGBA);
 	}
 
 	// Update sender to match dimensions
