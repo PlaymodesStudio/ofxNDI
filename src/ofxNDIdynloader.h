@@ -13,7 +13,7 @@
 
 #include <cstddef> // to avoid NULL definition problem
 #include "ofxNDIplatforms.h"
-#include "Processing.NDI.Lib.h" // NDI SDK
+#include "../libs/NDI/include/Processing.NDI.Lib.h" // NDI SDK
 
 #if defined(TARGET_WIN32)
 #include <windows.h>
@@ -28,7 +28,6 @@ typedef NDIlib_v5* (*NDIlib_v5_load_)(void);
 #include <string>
 #include <vector>
 #include <iostream> // for cout
-
 
 class ofxNDIdynloader
 {
@@ -49,10 +48,7 @@ private :
 	HMODULE m_hNDILib;
 #elif defined(TARGET_OSX) || defined(TARGET_LINUX)
 	const std::string FindRuntime();
-	
-	// LJ DEBUG
 	const std::string GetCurrentExePath();
-
 	void* m_hNDILib;
 #endif
 	const NDIlib_v5* p_NDILib;

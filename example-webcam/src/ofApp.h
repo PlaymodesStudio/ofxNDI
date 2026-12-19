@@ -1,4 +1,3 @@
-
 /*
 	OpenFrameworks NDI webcam sender example
 
