@@ -79,6 +79,11 @@
 
 #if defined(TARGET_OSX) || defined(TARGET_LINUX)
 #include <unistd.h> // for access function (linux, osx)
+// Playmodes : look for the NDI library in the openFrameworks data folder first
+#if __has_include("ofFileUtils.h")
+#include "ofFileUtils.h" // for ofToDataPath
+#define OFXNDI_HAS_DATAPATH
+#endif
 #elif defined(TARGET_WIN32)
 #include <io.h> // for _access (Windows only)
 #endif
@@ -326,6 +331,10 @@ const NDIlib_v5* ofxNDIdynloader::Load()
 
     p_NDILib = lib_load(); // this loads the library and returns a pointer to the dynamic binding
 
+	// Playmodes : report which runtime version was loaded
+	if (p_NDILib && p_NDILib->version)
+		OUTS << "NDI runtime version " << p_NDILib->version() << std::endl;
+
 	return p_NDILib;
 }
 
@@ -333,10 +342,29 @@ const std::string ofxNDIdynloader::FindRuntime() {
 
 	std::string rt;
 
-	// First look in the executable folder for the dll
+	// Playmodes : first look in the openFrameworks data folder,
+	// bin/data/libs/NDI and then bin/data,
+	// so an application can carry its own NDI library version.
+#if defined(OFXNDI_HAS_DATAPATH)
+	rt = ofToDataPath(std::string("libs/NDI/") + NDILIB_LIBRARY_NAME, true);
+	if (!rt.empty() && access(rt.c_str(), F_OK) == 0) {
+		return rt;
+	}
+	rt = ofToDataPath(NDILIB_LIBRARY_NAME, true);
+	if (!rt.empty() && access(rt.c_str(), F_OK) == 0) {
+		return rt;
+	}
+#endif
+
+	// Then look in the executable folder for the dll
 	// in case it is distributed with the application.
+	// Playmodes : GetCurrentExePath returns the executable file itself,
+	// so remove the file name to get its folder.
 	rt = GetCurrentExePath();
 	if (!rt.empty()) {
+		size_t pos = rt.find_last_of('/');
+		if (pos != std::string::npos)
+			rt = rt.substr(0, pos);
 		rt += "/";
 		rt += NDILIB_LIBRARY_NAME;
 		if (access(rt.c_str(), F_OK) == 0) {
